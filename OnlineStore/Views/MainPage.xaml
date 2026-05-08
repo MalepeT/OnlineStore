@@ -1,0 +1,147 @@
+﻿<ContentPage
+    x:Class="OnlineStore.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Online Store"
+    BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- ── TOP BAR ───────────────────────── -->
+        <Grid Padding="15" BackgroundColor="#6C63FF">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Title -->
+            <Label Text="🛍️ Baby Store"
+                   FontSize="22"
+                   TextColor="White"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center"/>
+
+            <!-- Profile Button -->
+            <Button Grid.Column="1"
+                    Text="👤"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="20"
+                    Clicked="GoProfile"/>
+
+            <!-- Cart Button + Count -->
+            <Grid Grid.Column="2">
+                <Button Text="🛒"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        FontSize="20"
+                        Clicked="GoCart"/>
+
+                <Frame Padding="2"
+                       BackgroundColor="Red"
+                       CornerRadius="10"
+                       HorizontalOptions="End"
+                       VerticalOptions="Start"
+                       IsClippedToBounds="True">
+
+                    <Label x:Name="CartCountLabel"
+                           Text="0"
+                           FontSize="10"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Frame>
+            </Grid>
+        </Grid>
+
+        <!-- ── SEARCH BAR ─────────────────────── -->
+        <Grid Row="1" Padding="15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Entry x:Name="SearchEntry"
+                   Placeholder="Search products..."
+                   BackgroundColor="White"
+                   TextChanged="OnSearchChanged"
+                   HeightRequest="45"
+                   Margin="0,0,5,0"/>
+
+            <Button x:Name="ClearSearchBtn"
+                    Grid.Column="1"
+                    Text="✖"
+                    IsVisible="False"
+                    BackgroundColor="#E0E0E0"
+                    Clicked="OnClearSearch"/>
+        </Grid>
+
+        <!-- ── CONTENT ────────────────────────── -->
+        <VerticalStackLayout Row="2" Padding="15" Spacing="10">
+
+            <!-- Section Label -->
+            <Label x:Name="SectionLabel"
+                   Text="✨ All Products"
+                   FontSize="18"
+                   FontAttributes="Bold"/>
+
+            <!-- Products List -->
+            <CollectionView x:Name="ItemsList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <!-- Product Card -->
+                        <Frame CornerRadius="15"
+                               Padding="10"
+                               Margin="0,5"
+                               BackgroundColor="White"
+                               HasShadow="True">
+
+                            <Grid ColumnDefinitions="100,*,Auto"
+                                  RowDefinitions="Auto,Auto,Auto">
+
+                                <!-- Image -->
+                                <Image Source="{Binding Image}"
+                                       HeightRequest="80"
+                                       WidthRequest="80"
+                                       Aspect="AspectFill"/>
+
+                                <!-- Info -->
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="5">
+
+                                    <Label Text="{Binding Name}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"/>
+
+                                    <Label Text="{Binding Description}"
+                                           FontSize="12"
+                                           TextColor="Gray"/>
+
+                                    <Label Text="{Binding Price, StringFormat='R{0:F2}'}"
+                                           FontSize="14"
+                                           TextColor="Green"/>
+                                </VerticalStackLayout>
+
+                                <!-- Add Button -->
+                                <Button Grid.Column="2"
+                                        Text="Add"
+                                        BackgroundColor="#6C63FF"
+                                        TextColor="White"
+                                        HeightRequest="40"
+                                        VerticalOptions="Center"
+                                        Clicked="AddToCart"/>
+
+                            </Grid>
+
+                        </Frame>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

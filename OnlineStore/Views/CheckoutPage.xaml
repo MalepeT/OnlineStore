@@ -1,0 +1,141 @@
+<ContentPage
+    x:Class="OnlineStore.Views.CheckoutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Checkout"
+    BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ── HEADER ───────────────────────── -->
+        <VerticalStackLayout Padding="15" BackgroundColor="#6C63FF">
+            <Label Text="🧾 Checkout"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"/>
+        </VerticalStackLayout>
+
+        <!-- ── CONTENT ──────────────────────── -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="15" Spacing="15">
+
+                <!-- CUSTOMER INFO -->
+                <Frame CornerRadius="15" BackgroundColor="White" Padding="15">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Customer Details"
+                               FontAttributes="Bold"
+                               FontSize="16"/>
+
+                        <Label x:Name="CustomerNameLabel"
+                               FontSize="14"/>
+
+                        <Label x:Name="CustomerEmailLabel"
+                               FontSize="14"
+                               TextColor="Gray"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- ORDER ITEMS -->
+                <Frame CornerRadius="15" BackgroundColor="White" Padding="10">
+                    <VerticalStackLayout>
+
+                        <Label Text="Order Items"
+                               FontAttributes="Bold"
+                               FontSize="16"
+                               Margin="5"/>
+
+                        <CollectionView x:Name="OrderList">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Grid ColumnDefinitions="80,*,Auto"
+                                          Padding="5">
+
+                                        <!-- Image -->
+                                        <Image Source="{Binding Image}"
+                                               HeightRequest="60"
+                                               WidthRequest="60"
+                                               Aspect="AspectFill"/>
+
+                                        <!-- Info -->
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             Spacing="3">
+
+                                            <Label Text="{Binding ProductName}"
+                                                   FontAttributes="Bold"
+                                                   FontSize="14"/>
+
+                                            <Label Text="{Binding Quantity, StringFormat='Qty: {0}'}"
+                                                   FontSize="12"
+                                                   TextColor="Gray"/>
+                                        </VerticalStackLayout>
+
+                                        <!-- Price -->
+                                        <Label Grid.Column="2"
+                                               Text="{Binding Price, StringFormat='R {0:F2}'}"
+                                               VerticalOptions="Center"
+                                               FontAttributes="Bold"/>
+
+                                    </Grid>
+
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- TOTALS -->
+                <Frame CornerRadius="15" BackgroundColor="White" Padding="15">
+                    <VerticalStackLayout Spacing="10">
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Subtotal"/>
+                            <Label x:Name="SubtotalLabel"
+                                   Grid.Column="1"/>
+                        </Grid>
+
+                        <BoxView HeightRequest="1" Color="#E0E0E0"/>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Total"
+                                   FontAttributes="Bold"
+                                   FontSize="16"/>
+                            <Label x:Name="TotalLabel"
+                                   Grid.Column="1"
+                                   FontAttributes="Bold"
+                                   FontSize="16"
+                                   TextColor="Green"/>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ── FOOTER BUTTONS ───────────────── -->
+        <Frame Grid.Row="2"
+               Padding="15"
+               BackgroundColor="White"
+               HasShadow="True">
+
+            <HorizontalStackLayout Spacing="10">
+
+                <Button Text="Back to Cart"
+                        HorizontalOptions="FillAndExpand"
+                        BackgroundColor="#E0E0E0"
+                        Clicked="GoBackToCart"/>
+
+                <Button Text="Place Order"
+                        HorizontalOptions="FillAndExpand"
+                        BackgroundColor="#6C63FF"
+                        TextColor="White"
+                        Clicked="PlaceOrder"/>
+
+            </HorizontalStackLayout>
+
+        </Frame>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OnlineStore.Views.CartPage"
+             BackgroundColor="#FFF5F7"
+             Title="My Cart">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <Border Grid.Row="0"
+                BackgroundColor="#FF6B9D"
+                Padding="20,15">
+            <Border.Shadow>
+                <Shadow Brush="#FF6B9D" Offset="0,4" Radius="12" Opacity="0.3"/>
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="🛒 My Cart"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center"/>
+                <Label Grid.Column="1"
+                       x:Name="ItemCountLabel"
+                       Text=""
+                       FontSize="14"
+                       TextColor="#FFD6E7"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"/>
+            </Grid>
+        </Border>
+
+        <CollectionView Grid.Row="1"
+                        x:Name="CartList">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     Spacing="12">
+                    <Label Text="🛒" FontSize="60" HorizontalOptions="Center"/>
+                    <Label Text="Your cart is empty"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#DDD"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Add some products to get started!"
+                           FontSize="14"
+                           TextColor="#CCC"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 16"
+                            BackgroundColor="White"
+                            Stroke="Transparent"
+                            Margin="12,6">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="10" Opacity="0.07"/>
+                        </Border.Shadow>
+
+                        <Grid ColumnDefinitions="90,*,Auto"
+                              ColumnSpacing="12"
+                              Padding="12">
+
+                            <Border StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="#FFF0F5"
+                                    HeightRequest="90"
+                                    WidthRequest="90">
+                                <Image Source="{Binding Image}"
+                                       Aspect="AspectFill"
+                                       HeightRequest="90"
+                                       WidthRequest="90"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 VerticalOptions="Center"
+                                                 Spacing="4">
+
+                                <Label Text="{Binding ProductName}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       TextColor="#2D2D2D"
+                                       LineBreakMode="TailTruncation"/>
+
+                                <Label Text="{Binding Price, StringFormat='R {0:F2} each'}"
+                                       FontSize="13"
+                                       TextColor="#FF6B9D"/>
+
+                                <Border BackgroundColor="#FFF0F5"
+                                        StrokeShape="RoundRectangle 20"
+                                        Padding="4,2"
+                                        HorizontalOptions="Start"
+                                        Margin="0,4,0,0">
+                                    <HorizontalStackLayout Spacing="6">
+
+                                        <Button Text="−"
+                                                FontSize="18"
+                                                FontAttributes="Bold"
+                                                BackgroundColor="White"
+                                                TextColor="#FF6B9D"
+                                                CornerRadius="15"
+                                                WidthRequest="34"
+                                                HeightRequest="34"
+                                                Padding="0"
+                                                Clicked="DecreaseQty"/>
+
+                                        <Label Text="{Binding Quantity}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#333"
+                                               WidthRequest="30"
+                                               HorizontalTextAlignment="Center"
+                                               VerticalOptions="Center"/>
+
+                                        <Button Text="+"
+                                                FontSize="18"
+                                                FontAttributes="Bold"
+                                                BackgroundColor="#FF6B9D"
+                                                TextColor="White"
+                                                CornerRadius="15"
+                                                WidthRequest="34"
+                                                HeightRequest="34"
+                                                Padding="0"
+                                                Clicked="IncreaseQty"/>
+
+                                    </HorizontalStackLayout>
+                                </Border>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="2"
+                                                 VerticalOptions="Center"
+                                                 HorizontalOptions="End"
+                                                 Spacing="8">
+
+                                <Label Text="{Binding Subtotal, StringFormat='R {0:F2}'}"
+                                       FontAttributes="Bold"
+                                       FontSize="15"
+                                       TextColor="#2D2D2D"
+                                       HorizontalOptions="End"/>
+
+                                <Button Text="🗑"
+                                        FontSize="18"
+                                        BackgroundColor="#FFE8EE"
+                                        TextColor="#FF6B9D"
+                                        CornerRadius="20"
+                                        WidthRequest="42"
+                                        HeightRequest="42"
+                                        Padding="0"
+                                        Clicked="RemoveItem"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Border Grid.Row="2"
+                BackgroundColor="White"
+                StrokeShape="RoundRectangle 24,24,0,0"
+                Padding="20,16">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,-4" Radius="16" Opacity="0.08"/>
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="14">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Total"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#444"
+                           VerticalOptions="Center"/>
+                    <Label Grid.Column="1"
+                           x:Name="TotalLabel"
+                           Text="R 0.00"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#FF6B9D"
+                           VerticalOptions="Center"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                    <Button Text="← Continue"
+                            BackgroundColor="#FFF0F5"
+                            TextColor="#FF6B9D"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            CornerRadius="14"
+                            HeightRequest="50"
+                            BorderColor="#FF6B9D"
+                            BorderWidth="1.5"
+                            Clicked="ContinueShopping"/>
+
+                    <Button Grid.Column="1"
+                            Text="Checkout →"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            BackgroundColor="#FF6B9D"
+                            TextColor="White"
+                            CornerRadius="14"
+                            HeightRequest="50"
+                            Clicked="GoCheckout"/>
+
+                </Grid>
+
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+
+</ContentPage>
