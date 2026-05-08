@@ -2,6 +2,7 @@ namespace OnlineStore.Views;
 
 using OnlineStore.Models;
 using OnlineStore.Services;
+
 	
 public partial class CartPage : ContentPage
 {
