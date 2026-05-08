@@ -1,9 +1,10 @@
 <ContentPage
-    x:Class="OnlineStore.Views.ProfilePage"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Profile"
-    BackgroundColor="#F5F5F5">
+x:Class="OnlineStore.Views.ProfilePage"
+xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+Shell.NavBarIsVisible="False"
+Title="Profile"
+BackgroundColor="#FFF5F7">
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="20">
@@ -14,20 +15,22 @@
                    CornerRadius="65"
                    HorizontalOptions="Center"
                    IsClippedToBounds="True"
-                   BackgroundColor="#E0E0E0">
+                   BorderColor="#FF6B9D"
+                   BackgroundColor="#FFE8EE">
 
                 <Image x:Name="ProfileImage"
                        Aspect="AspectFill"/>
             </Frame>
 
             <Button Text="Choose Profile Picture"
-                    BackgroundColor="#6C63FF"
+                    BackgroundColor="#FF6B9D"
                     TextColor="White"
                     Clicked="OnPickImage"/>
 
             <!-- ── FORM CARD ───────────────────── -->
             <Frame CornerRadius="20"
                    BackgroundColor="White"
+                   BorderColor="#FF6B9D"
                    Padding="20"
                    HasShadow="True">
 
@@ -36,24 +39,24 @@
                     <!-- Name -->
                     <Entry x:Name="NameEntry"
                            Placeholder="First Name"
-                           BackgroundColor="#F9F9F9"/>
+                           BackgroundColor="#FFF0F5"/>
 
                     <!-- Surname -->
                     <Entry x:Name="SurnameEntry"
                            Placeholder="Surname"
-                           BackgroundColor="#F9F9F9"/>
+                           BackgroundColor="#FFF0F5"/>
 
                     <!-- Email -->
                     <Entry x:Name="EmailEntry"
                            Placeholder="Email"
                            Keyboard="Email"
-                           BackgroundColor="#F9F9F9"/>
+                           BackgroundColor="#FFF0F5"/>
 
                     <!-- Bio -->
                     <Editor x:Name="BioEditor"
                             Placeholder="Tell us about yourself..."
                             HeightRequest="100"
-                            BackgroundColor="#F9F9F9"/>
+                            BackgroundColor="#FFF0F5"/>
 
                 </VerticalStackLayout>
 
@@ -62,7 +65,7 @@
             <!-- ── SAVE BUTTON ─────────────────── -->
             <Button Text="Save Profile"
                     HeightRequest="50"
-                    BackgroundColor="#6C63FF"
+                    BackgroundColor="#FF6B9D"
                     TextColor="White"
                     FontAttributes="Bold"
                     CornerRadius="12"

@@ -1,14 +1,16 @@
 ﻿<ContentPage
-    x:Class="OnlineStore.MainPage"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Online Store"
-    BackgroundColor="#F5F5F5">
+x:Class="OnlineStore.MainPage"
+xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+Shell.NavBarIsVisible="False"
+Title="Online Store"
+BackgroundColor="#FFF5F7">
+
 
     <Grid RowDefinitions="Auto,Auto,*">
 
         <!-- ── TOP BAR ───────────────────────── -->
-        <Grid Padding="15" BackgroundColor="#6C63FF">
+        <Grid Padding="15" BackgroundColor="#FF6B9D">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -39,7 +41,7 @@
                         Clicked="GoCart"/>
 
                 <Frame Padding="2"
-                       BackgroundColor="Red"
+                       BackgroundColor="#FF3B7C"
                        CornerRadius="10"
                        HorizontalOptions="End"
                        VerticalOptions="Start"
@@ -78,24 +80,26 @@
         </Grid>
 
         <!-- ── CONTENT ────────────────────────── -->
-        <VerticalStackLayout Row="2" Padding="15" Spacing="10">
+        <Grid Row="2" Padding="15" RowDefinitions="Auto,*">
 
             <!-- Section Label -->
             <Label x:Name="SectionLabel"
                    Text="✨ All Products"
                    FontSize="18"
-                   FontAttributes="Bold"/>
+                   FontAttributes="Bold"
+                   Margin="0,0,0,10"/>
 
             <!-- Products List -->
-            <CollectionView x:Name="ItemsList">
+            <CollectionView x:Name="ItemsList" Grid.Row="1">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
 
                         <!-- Product Card -->
                         <Frame CornerRadius="15"
-                               Padding="10"
-                               Margin="0,5"
+                               Padding="15"
+                               Margin="0,15,0,25"
                                BackgroundColor="White"
+                               BorderColor="#FF6B9D"
                                HasShadow="True">
 
                             <Grid ColumnDefinitions="100,*,Auto"
@@ -127,7 +131,7 @@
                                 <!-- Add Button -->
                                 <Button Grid.Column="2"
                                         Text="Add"
-                                        BackgroundColor="#6C63FF"
+                                        BackgroundColor="#FF6B9D"
                                         TextColor="White"
                                         HeightRequest="40"
                                         VerticalOptions="Center"
@@ -141,7 +145,7 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-        </VerticalStackLayout>
+        </Grid>
 
     </Grid>
 </ContentPage>
